@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Order - Bright Order Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 10pt;
+            color: #333;
+        }
+        .container {
+            width: 100%;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .header-info, .client-info {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .client-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .client-info td {
+            padding: 5px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9em;
+            width: 50%; /* Dos columnas */
+        }
+        .client-info strong {
+            display: inline-block;
+            width: 120px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 14pt;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .items-table th, .items-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-size: 0.8em;
+            word-wrap: break-word; /* Para comentarios largos */
+        }
+        .items-table th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+ 
+        <h1>Bright Order Form - Pedido</h1>
+
+        <h2>Información del Cliente</h2>
+        <div class="client-info">
+            <table>
+                <tr>
+                    <td><strong>ΕΠΩΝΥΜΙΑ:</strong> {{companyName}}</td>
+                    <td><strong>ΤΗΛΕΦΩΝΟ:</strong> {{phone}}</td>
+                </tr>
+                <tr>
+                    <td><strong>ΕΠΑΓΓΕΛΓΕΜΑ:</strong> {{profession}}</td>
+                    <td><strong>ΚΙΝΗΤΟ:</strong> {{mobile}}</td>
+                </tr>
+                <tr>
+                    <td><strong>ΔΙΕΥΘΥΝΣΗ:</strong> {{address}}</td>
+                    <td><strong>FAX:</strong> {{fax}}</td>
+                </tr>
+                <tr>
+                    <td><strong>ΠΟΛΗ / Τ.Κ.:</strong> {{city}} / {{zipCode}}</td>
+                    <td><strong>Email:</strong> {{email}}</td>
+                </tr>
+                <tr>
+                    <td><strong>Α.Φ.Μ. / Δ.Ο.Υ.:</strong> {{vatNumber}} / {{taxOffice}}</td>
+                    <td><strong>ΥΠΕΥΘΥΝΟΣ:</strong> {{responsible}}</td>
+                </tr>
+                <tr>
+                    <td><strong>ΠΑΡΑΔΟΣΗ:</strong> {{delivery}}</td>
+                    <td><strong>ΠΡΑΚΤΟΡΕΙΟ:</strong> {{agency}}</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>Especificaciones por Artículo</h2>
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Ποσότητα</th>
+                    <th>Όνομα Φωτιστικού</th>
+                    <th>Διαστάσεις (mm)</th>
+                    <th>CCT</th>
+                    <th>CRI</th>
+                    <th>Watt</th>
+                    <th>Driver</th>
+                    <th>Σχόλια & Αξεσουάρ</th>
+                    <th>Φωτογραφία</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{itemRows}}
+            </tbody>
+        </table>
+
+        <h2 style="margin-top: 50px;">Nota:</h2>
+        <p style="font-style: italic; font-size: 0.9em;">Este es un resumen de las especificaciones proporcionadas para la solicitud de pedido/presupuesto. Por favor, revise todos los datos.</p>
+    </div>
+
+</body>
+</html>pdfTemplate.html

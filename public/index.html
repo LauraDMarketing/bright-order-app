@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Bright Order form</title>
+    <style>
+        /* Στυλιστική βάση */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 1200px; 
+            width: 80%; 
+            margin: 30px auto;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 60px;
+        }
+
+        /* Στυλ για τις ΔΥΟ ΣΤΗΛΕΣ (Flexbox) */
+        .form-columns {
+            display: flex;
+            gap: 30px; 
+            margin-bottom: 30px;
+        }
+
+        .column {
+            flex: 1; 
+        }
+
+        .field-group {
+            margin-bottom: 15px;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+            font-size: 0.8em;
+        }
+
+        .field-group input, .field-group textarea, .field-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        /* Υποχρεωτικά πεδία */
+        .field-group label::after {
+            content: '*';
+            color: #dc3545;
+            margin-left: 5px;
+        }
+        /* Εξαίρεση για μη υποχρεωτικά πεδία */
+        .optional label::after {
+            content: '';
+        }
+
+
+        /* Στυλ για τη Δυναμική Ενότητα Ειδών */
+        .item-row {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            background-color: #fafafa;
+            position: relative;
+        }
+
+        .item-row-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 στήλες για τα περισσότερα πεδία */
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Ειδική ρύθμιση για πεδία που θέλουμε να είναι πιο μεγάλα */
+        .item-row .full-span {
+            grid-column: span 3;
+        }
+        
+        .remove-item-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .remove-item-btn:hover {
+            background-color: #c82333;
+        }
+
+        #add-item-btn, button[type="submit"] {
+            padding: 10px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #add-item-btn {
+            background-color: #007bff;
+            color: white;
+            margin-right: 15px;
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+        }
+
+        /* Ρύθμιση για κινητά */
+        @media (max-width: 768px) {
+            .form-columns {
+                flex-direction: column;
+                gap: 0;
+            }
+            .item-row-grid {
+                grid-template-columns: 1fr; /* Μία στήλη σε κινητό */
+            }
+            .item-row .full-span {
+                grid-column: span 1;
+            }
+            .remove-item-btn {
+                position: static;
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <form action="/generate-quote" method="POST" enctype="multipart/form-data">
+
+        <h2>Bright Order Form</h2>
+
+        <div class="form-columns">
+            
+            <div class="column">
+                <div class="field-group">
+                    <label for="companyName">ΕΠΩΝΥΜΙΑ:</label>
+                    <input type="text" id="companyName" name="companyName" required>
+                </div>
+                <div class="field-group">
+                    <label for="profession">ΕΠΑΓΓΕΛΜΑ:</label>
+                    <input type="text" id="profession" name="profession">
+                </div>
+                <div class="field-group">
+                    <label for="address">ΔΙΕΥΘΥΝΣΗ:</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                <div class="field-group">
+                    <label for="city">ΠΟΛΗ:</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                <div class="field-group">
+                    <label for="zipCode">Τ.Κ.:</label>
+                    <input type="text" id="zipCode" name="zipCode">
+                </div>
+                <div class="field-group">
+                    <label for="vatNumber">Α.Φ.Μ.:</label>
+                    <input type="text" id="vatNumber" name="vatNumber">
+                </div>
+                <div class="field-group">
+                    <label for="taxOffice">Δ.Ο.Υ.:</label>
+                    <input type="text" id="taxOffice" name="taxOffice">
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="field-group">
+                    <label for="phone">ΤΗΛΕΦΩΝΟ:</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="field-group">
+                    <label for="mobile">ΚΙΝΗΤΟ:</label>
+                    <input type="tel" id="mobile" name="mobile">
+                </div>
+                <div class="field-group">
+                    <label for="fax">FAX:</label>
+                    <input type="tel" id="fax" name="fax">
+                </div>
+                <div class="field-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="field-group">
+                    <label for="delivery">ΠΑΡΑΔΟΣΗ:</label>
+                    <input type="text" id="delivery" name="delivery">
+                </div>
+                <div class="field-group">
+                    <label for="agency">ΠΡΑΚΤΟΡΕΙΟ:</label>
+                    <input type="text" id="agency" name="agency">
+                </div>
+                <div class="field-group">
+                    <label for="responsible">ΥΠΕΥΘΥΝΟΣ:</label>
+                    <input type="text" id="responsible" name="responsible">
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Προδιαγραφές ανά τεμάχιο</h3>
+        
+        <div id="items-container">
+            </div>
+
+        <button type="button" id="add-item-btn">➕ Προσθήκη Άλλου Φωτιστικού</button>
+        
+        <hr>
+
+        <button type="submit">Αποστολή παραγγελίας</button>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addItemBtn = document.getElementById('add-item-btn');
+            const itemsContainer = document.getElementById('items-container');
+            let itemCounter = 0; 
+
+            /**
+             * Συνάρτηση για την προσθήκη ενός νέου μπλοκ είδους.
+             */
+            function addNewItem() {
+                itemCounter++;
+
+                const newItemDiv = document.createElement('div');
+                newItemDiv.classList.add('item-row');
+                newItemDiv.id = `item-row-${itemCounter}`;
+
+                // Χρησιμοποιούμε τη δομή 'item[N][όνομα_πεδίου]' για τη σωστή ομαδοποίηση των δεδομένων
+                newItemDiv.innerHTML = `
+                    <button type="button" class="remove-item-btn" data-row-id="${itemCounter}">Αφαίρεση</button>
+                    <h4>Φωτιστικό ${itemCounter}</h4>
+                    
+                    <div class="item-row-grid">
+                        
+                        <div class="field-group">
+                            <label for="qty-${itemCounter}">Ποσότητα:</label>
+                            <input type="number" id="qty-${itemCounter}" name="item[${itemCounter}][posotita]" min="1" value="1" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="name-${itemCounter}">Όνομα Φωτιστικού:</label>
+                            <input type="text" id="name-${itemCounter}" name="item[${itemCounter}][onoma]" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="dims-${itemCounter}">Διαστάσεις (mm):</label>
+                            <input type="text" id="dims-${itemCounter}" name="item[${itemCounter}][diastaseis]" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cct-${itemCounter}">CCT:</label>
+                            <input type="text" id="cct-${itemCounter}" name="item[${itemCounter}][cct]" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="cri-${itemCounter}">CRI:</label>
+                            <input type="number" id="cri-${itemCounter}" name="item[${itemCounter}][cri]" min="0" max="100" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="watt-${itemCounter}">Watt:</label>
+                            <input type="number" id="watt-${itemCounter}" name="item[${itemCounter}][watt]" min="0.1" step="0.1" required>
+                        </div>
+                        
+                        <div class="field-group optional">
+                            <label for="mA-${itemCounter}">mA:</label>
+                            <input type="number" id="mA-${itemCounter}" name="item[${itemCounter}][mA]" min="0">
+                        </div>
+                        <div class="field-group">
+                            <label for="beam-${itemCounter}">Δέσμη:</label>
+                            <input type="text" id="beam-${itemCounter}" name="item[${itemCounter}][desmi]" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="driver-${itemCounter}">Driver:</label>
+                            <input type="text" id="driver-${itemCounter}" name="item[${itemCounter}][driver]" required>
+                        </div>
+
+                        <div class="field-group optional">
+                            <label for="color-${itemCounter}">Χρώμα:</label>
+                            <input type="text" id="color-${itemCounter}" name="item[${itemCounter}][xroma]">
+                        </div>
+                        <div class="field-group optional">
+                            <label for="status-${itemCounter}">Κατάσταση:</label>
+                            <input type="text" id="status-${itemCounter}" name="item[${itemCounter}][katastasi]">
+                        </div>
+                        <div class="field-group optional">
+                            <label for="production-group-${itemCounter}">ΟΜΑΔΑ ΠΑΡΑΓΩΓΗΣ:</label>
+                            <input type="text" id="production-group-${itemCounter}" name="item[${itemCounter}][omada_paragogis]">
+                        </div>
+                        
+                        <div class="field-group full-span optional">
+                            <label for="comments-${itemCounter}">Σχόλια & Αξεσουάρ:</label>
+                            <textarea id="comments-${itemCounter}" name="item[${itemCounter}][sxolia_aksesouar]"></textarea>
+                        </div>
+
+                        <div class="field-group full-span optional">
+                            <label for="photo-${itemCounter}">Φωτογραφία:</label>
+                            <input type="file" id="photo-${itemCounter}" name="item[${itemCounter}][fotografia]">
+                        </div>
+                    </div>
+                `;
+
+                itemsContainer.appendChild(newItemDiv);
+                
+                // Ενημερώνουμε τη λίστα πεδίων για το CSS: Αφαιρούμε το * από τα μη υποχρεωτικά
+                // (Αυτό γίνεται με την class 'optional' στο CSS)
+                document.getElementById(`qty-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`name-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`dims-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`cct-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`cri-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`watt-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`beam-${itemCounter}`).closest('.field-group').classList.remove('optional');
+                document.getElementById(`driver-${itemCounter}`).closest('.field-group').classList.remove('optional');
+            }
+
+            // Ενεργοποίηση λειτουργιών
+            addItemBtn.addEventListener('click', addNewItem);
+
+            itemsContainer.addEventListener('click', (event) => {
+                if (event.target.classList.contains('remove-item-btn')) {
+                    const rowId = event.target.getAttribute('data-row-id');
+                    const itemToRemove = document.getElementById(`item-row-${rowId}`);
+                    if (itemToRemove) {
+                        itemToRemove.remove();
+                    }
+                }
+            });
+
+            // Προσθήκη του πρώτου φωτιστικού κατά την φόρτωση
+            addNewItem();
+        });
+    </script>
+
+</body>
+</html>
